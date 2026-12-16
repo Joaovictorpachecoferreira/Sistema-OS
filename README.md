@@ -4,6 +4,8 @@ Sistema web de ordens de serviço (OS) de TI com aprovação em etapas: o colabo
 
 > Versão de portfólio inspirada num sistema que construí para um escritório de contabilidade. O código foi escrito do zero e todas as pessoas, setores e pedidos são fictícios.
 
+**[▶️ Abrir a demonstração online](https://joaovictorpachecoferreira.github.io/Sistema-OS/)**: roda inteira no navegador, com os mesmos dados fictícios. Entre com um dos botões da tela de login.
+
 [English summary below](#english-summary)
 
 ## O problema
@@ -75,6 +77,16 @@ Um roteiro rápido para ver o fluxo: entre como Bruno, inicie a análise da OS d
 
 `npm run seed` recria o banco do zero.
 
+### Demonstração online (GitHub Pages)
+
+O GitHub Pages só hospeda arquivos estáticos, então a versão online troca o servidor por uma cópia da API que roda no próprio navegador (`demo/`). A interface é a mesma de `public/`, as regras do fluxo são o mesmo `src/workflow.js` e os dados ficam no `localStorage` do navegador (o botão **Recomeçar** volta ao estado inicial). Os e-mails aparecem como avisos na tela.
+
+```bash
+node scripts/build-pages.js   # monta o site em _site/
+```
+
+O workflow `.github/workflows/pages.yml` monta e publica o site a cada push na `main`. Senha e token da demo não são de verdade; a segurança real (scrypt, HMAC, SQLite) está na versão com servidor.
+
 ### Variáveis de ambiente
 
 | Variável | Padrão | Para quê |
@@ -89,7 +101,7 @@ Um roteiro rápido para ver o fluxo: entre como Bruno, inicie a análise da OS d
 npm test
 ```
 
-São 28 testes com o test runner nativo do Node e supertest: as regras do fluxo são testadas isoladamente (permissões, etapas puladas, comentário obrigatório) e a API é testada de ponta a ponta, com banco em memória e um notificador falso que guarda os e-mails enviados.
+São 37 testes com o test runner nativo do Node e supertest: as regras do fluxo são testadas isoladamente (permissões, etapas puladas, comentário obrigatório) e a API é testada de ponta a ponta, com banco em memória e um notificador falso que guarda os e-mails enviados. A API da demonstração online também é testada com as mesmas regras.
 
 ## API
 
@@ -114,9 +126,12 @@ src/
 ├── db.js            # SQLite (node:sqlite) e consultas
 ├── auth.js          # senha com scrypt e token com HMAC
 ├── notificacoes.js  # quem recebe e-mail em cada etapa
-├── seed.js          # dados de demonstração
+├── dados-demo.js    # pessoas e OS fictícias
+├── seed.js          # grava os dados de demonstração no banco
 └── server.js
 public/              # interface web (HTML, CSS e JS puro)
+demo/                # API no navegador para a demonstração online
+scripts/             # recriar o banco e montar o site do GitHub Pages
 test/                # testes do fluxo e da API
 ```
 
@@ -140,7 +155,7 @@ test/                # testes do fluxo e da API
 
 **Service Order System** is a Node.js + Express web app for IT service requests with a multi-step approval workflow: an employee opens a request, IT reviews it, the department manager approves, and a final approver signs off. It enforces role-based permissions (nobody approves their own request, managers only approve their own department, a department without a manager falls back to the final approver), keeps a full audit trail, sends e-mail notifications at each step and prevents double approvals with atomic status updates.
 
-It is a portfolio rewrite of a system I built for an accounting firm: new code from scratch, fictitious data only, Express as the single runtime dependency (SQLite, password hashing and tokens use Node's built-ins) and 28 tests. Run `npm install && npm start` and open http://localhost:3000.
+It is a portfolio rewrite of a system I built for an accounting firm: new code from scratch, fictitious data only, Express as the single runtime dependency (SQLite, password hashing and tokens use Node's built-ins) and 37 tests. Run `npm install && npm start` and open http://localhost:3000, or try the [live demo](https://joaovictorpachecoferreira.github.io/Sistema-OS/), which runs the same UI and workflow rules entirely in the browser.
 
 ---
 

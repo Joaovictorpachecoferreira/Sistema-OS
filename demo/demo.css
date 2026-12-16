@@ -1,0 +1,5 @@
+/* Só na versão de demonstração (GitHub Pages). */
+.demo-faixa { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; padding: .5rem 1rem; background: #6e40c933; border-bottom: 1px solid #8957e5; font-size: .9rem; text-align: center; }
+.demo-faixa button { padding: .25rem .75rem; font-size: .85rem; }
+.demo-avisos { position: fixed; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: .5rem; max-width: 22rem; z-index: 1000; }
+.demo-aviso { padding: .6rem .8rem; border-radius: 8px; background: #161b22; border: 1px solid #8957e5; color: #e6edf3; font-size: .85rem; box-shadow: 0 4px 12px #0006; }
