@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de OS</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main id="tela-login" class="login" hidden>
+    <section class="cartao">
+      <h1>Sistema de <span class="destaque">OS</span></h1>
+      <p class="suave">Ordens de serviço de TI com aprovação em etapas.</p>
+      <form id="form-login">
+        <label>E-mail <input name="email" type="email" required autocomplete="username"></label>
+        <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+        <button type="submit">Entrar</button>
+        <p id="erro-login" class="erro" role="alert"></p>
+      </form>
+      <div class="demo">
+        <p class="suave">Entrar como usuário de demonstração:</p>
+        <div id="botoes-demo"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tela-app" hidden>
+    <header class="topo">
+      <h1>Sistema de <span class="destaque">OS</span></h1>
+      <div class="usuario">
+        <span id="nome-usuario"></span>
+        <span id="papel-usuario" class="etiqueta"></span>
+        <button id="sair" class="secundario">Sair</button>
+      </div>
+    </header>
+
+    <section id="resumo" class="resumo"></section>
+
+    <div class="layout">
+      <section class="coluna">
+        <div class="abas" role="tablist">
+          <button data-escopo="pendencias" class="aba ativa">Para mim</button>
+          <button data-escopo="abertas" class="aba">Em andamento</button>
+          <button data-escopo="" class="aba">Todas</button>
+          <button id="abrir-nova" class="nova">+ Nova OS</button>
+        </div>
+        <ul id="lista" class="lista"></ul>
+      </section>
+
+      <section id="painel" class="painel">
+        <p class="suave vazio">Escolha uma OS para ver os detalhes.</p>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="dialogo-nova">
+    <form id="form-nova" method="dialog">
+      <h2>Nova OS</h2>
+      <label>Título <input name="titulo" required minlength="5" maxlength="120"></label>
+      <label>Descrição <textarea name="descricao" required minlength="10" maxlength="2000" rows="4"></textarea></label>
+      <div class="linha">
+        <label>Categoria
+          <select name="categoria">
+            <option>HARDWARE</option><option>SOFTWARE</option><option>ACESSO</option><option>REDE</option><option>OUTRO</option>
+          </select>
+        </label>
+        <label>Prioridade
+          <select name="prioridade">
+            <option>BAIXA</option><option selected>MEDIA</option><option>ALTA</option><option>CRITICA</option>
+          </select>
+        </label>
+      </div>
+      <p id="erro-nova" class="erro" role="alert"></p>
+      <div class="linha fim">
+        <button type="button" id="cancelar-nova" class="secundario">Fechar</button>
+        <button type="submit" value="ok">Abrir OS</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
